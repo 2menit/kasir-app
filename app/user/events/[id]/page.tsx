@@ -51,13 +51,13 @@ export default async function UserEventPage({
     <div className="space-y-6">
       <Link
         href="/user/dashboard"
-        className="inline-flex items-center gap-1 text-sm text-body hover:text-ink"
+        className="inline-flex items-center space-x-1 text-sm text-body hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" /> Kembali
       </Link>
 
       <div>
-        <div className="mb-2 flex flex-wrap items-center gap-2">
+        <div className="mb-2 flex flex-wrap items-center space-x-2">
           <StatusBadge status={event.status} />
           <PricingBadge type={event.pricingType} />
         </div>

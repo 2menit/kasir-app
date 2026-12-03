@@ -29,6 +29,24 @@ Total commits: 24 (per `2026-09-14`)
 
 ## Changelog (newest first)
 
+### [2026-12-03] fix: popup QRIS tidak muncul di iPad (Safari 12) + QRIS bisa tampil offline
+
+**Bug:** Overlay `fixed inset-0` → Tailwind output `inset: 0px`, properti yang tidak ada di
+Safari 12 (baru ada di Safari 14.1) → overlay tidak menutupi layar, popup QRIS tidak terlihat.
+Kena juga ke dialog lain (confirm-dialog, crew/users/cities manager).
+**Fix:** Fallback global `.inset-0 { top/right/bottom/left: 0 }` di `app/globals.css`.
+Modal QRIS: `gap-10` → `space-x-10` (flex `gap` juga tidak ada di Safari 12), hapus class invalid `-p-4`.
+**Offline:** `public/sw.js` precache + cache-first `/qris-2menit.jpeg`, cache di-bump ke `kasir-static-v2`.
+**Files:** `app/globals.css`, `app/user/events/[id]/cashier.tsx`, `public/sw.js`
+**Scan Safari 12 lanjutan:** tombol +/− kasir pakai `aspect-square px-0` → di Safari 12
+(tidak ada `aspect-ratio`) tombol jadi sangat sempit. Diganti `w-14` (= tinggi `h-14`).
+Flex `gap-*` → `space-x-*` di layar kasir: `cashier.tsx`, `user/events/[id]/page.tsx`,
+`app-shell.tsx`, primitive `Button` & `Badge`. Halaman admin/superadmin masih pakai flex gap
+(kosmetik saja — elemen rapat, tidak rusak).
+Sisa yang aman diabaikan: `accent-color` (warna checkbox), `:focus-visible` (ring fokus),
+preflight `:where(...)`. `crypto.randomUUID` di `lib/offline-db.ts` sudah punya fallback.
+**Pitfall:** Hindari flex `gap-*`, `aspect-*`, dan `inset-*` selain `inset-0` untuk layar yang dipakai iPad iOS 12.
+
 ### [2026-11-18] feat: add-on bisa "Hitung sebagai cetak"
 
 **Masalah:** Harga cetak kedua (mis. 4R) dijual sebagai add-on → masuk revenue

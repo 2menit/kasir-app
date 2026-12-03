@@ -40,7 +40,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        "focus-ring inline-flex items-center justify-center gap-2 rounded-pill font-semibold leading-none transition-colors",
+        "focus-ring inline-flex items-center justify-center space-x-2 rounded-pill font-semibold leading-none transition-colors",
         variants[variant],
         sizes[size],
         className

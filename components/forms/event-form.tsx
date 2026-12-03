@@ -389,7 +389,7 @@ export function EventForm({
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="mb-1 aspect-square p-2"
+                  className="mb-1 w-9 p-2"
                   onClick={() => removeAddOnRow(i)}
                   disabled={form.addOns.length === 1 && i === 0 && !row.name && row.price === 0}
                   aria-label="Hapus add-on"

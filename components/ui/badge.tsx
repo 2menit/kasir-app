@@ -9,7 +9,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-pill px-3 py-1 text-xs font-semibold",
+        "inline-flex items-center space-x-1 rounded-pill px-3 py-1 text-xs font-semibold",
         "bg-surface-strong text-ink",
         className
       )}

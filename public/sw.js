@@ -12,10 +12,11 @@
  * (crew keeps the tab open during the event).
  */
 
-const STATIC_CACHE = "kasir-static-v1";
+const STATIC_CACHE = "kasir-static-v2";
 const STATIC_ASSETS = [
   "/",
   "/manifest.json",
+  "/qris-2menit.jpeg", // QRIS must show with no signal
   "/_next/static/css/",
 ];
 
@@ -61,7 +62,8 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname === "/" ||
-    url.pathname === "/manifest.json"
+    url.pathname === "/manifest.json" ||
+    url.pathname === "/qris-2menit.jpeg"
   ) {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request))

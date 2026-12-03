@@ -337,8 +337,8 @@ export function Cashier({
               : "border-primary/30 bg-primary/5"
           }
         >
-          <CardContent className="flex items-center justify-between gap-4 py-3">
-            <div className="flex items-center gap-2">
+          <CardContent className="flex items-center justify-between space-x-4 py-3">
+            <div className="flex items-center space-x-2">
               {!isOnline ? (
                 <CloudOff className="h-5 w-5 shrink-0 text-warn" />
               ) : isSyncing ? (
@@ -371,7 +371,7 @@ export function Cashier({
 
       {/* Self attendance */}
       <Card>
-        <CardContent className="flex items-center justify-between gap-4 py-4">
+        <CardContent className="flex items-center justify-between space-x-4 py-4">
           <div>
             <p className="text-sm font-semibold">Kehadiran Saya</p>
             <p className="text-sm text-muted">
@@ -421,7 +421,7 @@ export function Cashier({
                     </span>
                     .
                   </p>
-                  <label className="mt-2 flex cursor-pointer items-center gap-2">
+                  <label className="mt-2 flex cursor-pointer items-center space-x-2">
                     <input
                       type="checkbox"
                       checked={copyOnly}
@@ -445,12 +445,12 @@ export function Cashier({
                     : undefined
                 }
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center space-x-3">
                   <Button
                     type="button"
                     variant="outline"
                     size="lg"
-                    className="aspect-square px-0"
+                    className="w-14 px-0"
                     onClick={() => setPrintCount((c) => Math.max(0, c - 1))}
                     aria-label="Kurangi"
                   >
@@ -472,7 +472,7 @@ export function Cashier({
                     type="button"
                     variant="outline"
                     size="lg"
-                    className="aspect-square px-0"
+                    className="w-14 px-0"
                     onClick={() => setPrintCount((c) => Math.min(999, c + 1))}
                     aria-label="Tambah"
                   >
@@ -491,12 +491,12 @@ export function Cashier({
                         label={a.name}
                         hint={`Add-on · ${formatRupiah(a.price)} / item`}
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center space-x-3">
                           <Button
                             type="button"
                             variant="outline"
                             size="lg"
-                            className="aspect-square px-0"
+                            className="w-14 px-0"
                             onClick={() =>
                               setAddOnQty(i, Math.max(0, qty - 1))
                             }
@@ -524,7 +524,7 @@ export function Cashier({
                             type="button"
                             variant="outline"
                             size="lg"
-                            className="aspect-square px-0"
+                            className="w-14 px-0"
                             onClick={() =>
                               setAddOnQty(i, Math.min(999, qty + 1))
                             }
@@ -547,7 +547,7 @@ export function Cashier({
                       type="button"
                       onClick={() => setMethod(m)}
                       className={cn(
-                        "flex h-12 items-center justify-center gap-2 rounded-md border text-[16px] font-semibold transition-colors",
+                        "flex h-12 items-center justify-center space-x-2 rounded-md border text-[16px] font-semibold transition-colors",
                         method === m
                           ? "border-primary bg-primary/5 text-primary"
                           : "border-hairline text-body hover:bg-surface-soft"
@@ -627,7 +627,7 @@ export function Cashier({
       {lastSaved && (
         <Card className="border-up/40 bg-up/5">
           <CardContent className="py-4">
-            <div className="flex items-start gap-3">
+            <div className="flex items-start space-x-3">
               <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-up" />
               <div className="flex-1">
                 <p className="font-semibold text-up">
@@ -702,11 +702,11 @@ export function Cashier({
                       </TD>
                     )}
                     <TD>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center space-x-2">
                         <MethodBadge method={t.paymentMethod} />
                         {t.syncStatus === "pending" && (
                           <span
-                            className="inline-flex items-center gap-1 rounded-full border border-warn/30 bg-warn/10 px-2 py-0.5 text-xs font-medium text-warn"
+                            className="inline-flex items-center space-x-1 rounded-full border border-warn/30 bg-warn/10 px-2 py-0.5 text-xs font-medium text-warn"
                             title="Belum tersinkron ke server"
                           >
                             <CloudOff className="h-3 w-3" />
@@ -732,7 +732,7 @@ export function Cashier({
       {/* Modal QRIS */}
       {showQris && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 -p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
           onClick={() => setShowQris(false)}
           role="button"
           aria-label="Tutup QRIS"
@@ -749,7 +749,7 @@ export function Cashier({
             >
               <X className="h-8 w-8" />
             </button>
-            <div className="flex gap-10 rounded-[2.5rem] bg-primary p-10">
+            <div className="flex space-x-10 rounded-[2.5rem] bg-primary p-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/qris-2menit.jpeg"

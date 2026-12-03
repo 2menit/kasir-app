@@ -18,9 +18,9 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-surface-soft">
       <header className="sticky top-0 z-40 border-b border-hairline bg-canvas">
-        <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="flex items-center gap-2">
+        <div className="mx-auto flex h-16 max-w-content items-center justify-between space-x-4 px-4 sm:px-6">
+          <div className="flex items-center space-x-6">
+            <Link href="/dashboard" className="flex items-center space-x-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/simple-logo-2menit.png"
@@ -36,7 +36,7 @@ export function AppShell({
               <NavLinks items={nav} />
             </div>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <Link
               href={profileHref}
               className="hidden rounded-md px-2 py-1 text-right transition-colors hover:bg-surface-soft md:block"
